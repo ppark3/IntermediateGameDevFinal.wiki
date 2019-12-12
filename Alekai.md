@@ -1,0 +1,5 @@
+In our game, the movement is controlled using transform.rotation as the player presses each arrow key. There are bounds so that the player can only look up or down to a certain extent, so the controls don't get flipped around. There's code in LateUpdate() locking the z rotation of the player, so it doesn't feel like you're rolling around.
+
+As for the zoom, in order to zoom in, the script adjusts the camera's field of view by the zoom speed when a certain key is pressed down. There's a variable called isZoomedIn which is toggled when the player is holding or not holding the zoom key. This variable is also used by the movement script, to determine what speed to move the camera at (when it's zoomed in, it moves slower so players can get more precise shots).
+
+Then there are two more GameObject variables: one for the zoom UI (the little viewfinder circle in the middle that shows up when you're zoomed), and one for the film counter in the top right corner of the game. When the camera is zoomed in, it turns the film counter off and turns the zoom UI on.
